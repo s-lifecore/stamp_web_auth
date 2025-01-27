@@ -1,0 +1,63 @@
+<!-- めんどくさいかもしれないけど慎重にすべきなので
+ 管理者用アカウントの登録申請フォーム -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ログイン画面">
+    <meta name="keywords" content="ログイン画面">
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon">
+    <title>ログイン画面</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <!-- <a href="index.html">お知らせ管理</a>
+                <a href="coupons.html">クーポン管理</a>
+                <a href="contact.html">お問い合わせ管理</a> -->
+                <a href="login.html">ログイン</a>
+                <a href="signup.html">新規登録</a>
+            </ul>
+        </nav>
+    </header>
+    <div id="container">
+        <form id="loginForm" onsubmit="return validatePasswords()">
+            <h1>登録申請画面</h1>
+            <label for="email">メールアドレス</label>
+            <input type="email" name="email" id="email" required>
+            <label for="name">氏名</label>
+            <input type="name" name="name" id="name" required>
+            <label for="password">パスワード</label>
+            <input type="password" name="password" id="password" required>
+            <label for="confirm_password">パスワード確認</label>
+            <input type="password" name="confirm_password" id="confirm_password" required>
+            <button type="submit">申請</button>
+        </form>
+    </div>
+    <a href="login.html">既にアカウントをお持ちの方はこちらよりログインしてください。</a>
+    <script>
+        function validatePasswords(event) {
+            event.preventDefault(); // フォームの送信を防ぐ
+
+            var password = document.getElementById('password').value;
+            var confirmPassword = document.getElementById('confirm_password').value;
+            if (password !== confirmPassword) {
+                alert('パスワードが一致しません');
+                return false;
+            }
+
+            var email = document.getElementById('email').value;
+            if (!email.includes("@example.com")) {
+                alert('メールアドレスが正しくありません');
+                return false;
+            }
+
+            window.location.href = "index.html";
+            return true;
+        }
+    </script>
+</body>
+</html>

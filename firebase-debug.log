@@ -1,0 +1,133 @@
+[debug] [2025-02-04T10:56:15.087Z] ----------------------------------------------------------------------
+[debug] [2025-02-04T10:56:15.091Z] Command:       /usr/local/bin/node /usr/local/bin/firebase init
+[debug] [2025-02-04T10:56:15.092Z] CLI Version:   13.29.3
+[debug] [2025-02-04T10:56:15.093Z] Platform:      linux
+[debug] [2025-02-04T10:56:15.093Z] Node Version:  v22.12.0
+[debug] [2025-02-04T10:56:15.094Z] Time:          Tue Feb 04 2025 19:56:15 GMT+0900 (Japan Standard Time)
+[debug] [2025-02-04T10:56:15.094Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-02-04T10:56:15.097Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2025-02-04T10:56:15.132Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-02-04T10:56:15.133Z] > authorizing via signed-in user (nuka2024kit@gmail.com)
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  /home/takum1/nuka2024/stamp_web_auth
+
+[debug] [2025-02-04T10:56:15.734Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2025-02-04T10:56:15.734Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] but for now we'll just set up a default project.
+[info] 
+[debug] [2025-02-04T10:57:09.441Z] Checked if tokens are valid: false, expires at: 1738217279949
+[debug] [2025-02-04T10:57:09.441Z] Checked if tokens are valid: false, expires at: 1738217279949
+[debug] [2025-02-04T10:57:09.442Z] > refreshing access token with scopes: []
+[debug] [2025-02-04T10:57:09.443Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2025-02-04T10:57:09.443Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-02-04T10:57:09.842Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2025-02-04T10:57:09.843Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-02-04T10:57:09.870Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=100
+[debug] [2025-02-04T10:57:10.642Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2025-02-04T10:57:10.642Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[info] i  Using project kanazawa-nuka2024 (kanazawa-nuka) 
+[info] 
+=== Firestore Setup
+[debug] [2025-02-04T10:57:30.134Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:30.134Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:30.134Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/kanazawa-nuka2024/services/firestore.googleapis.com [none]
+[debug] [2025-02-04T10:57:30.134Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/kanazawa-nuka2024/services/firestore.googleapis.com x-goog-quota-user=projects/kanazawa-nuka2024
+[debug] [2025-02-04T10:57:31.458Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/kanazawa-nuka2024/services/firestore.googleapis.com 200
+[debug] [2025-02-04T10:57:31.459Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/kanazawa-nuka2024/services/firestore.googleapis.com [omitted]
+[debug] [2025-02-04T10:57:31.459Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:31.459Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:31.460Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/kanazawa-nuka2024/databases/(default) [none]
+[debug] [2025-02-04T10:57:31.925Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/kanazawa-nuka2024/databases/(default) 200
+[debug] [2025-02-04T10:57:31.925Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/kanazawa-nuka2024/databases/(default) {"name":"projects/kanazawa-nuka2024/databases/(default)","uid":"e4f80bb9-fda7-4c3d-9d35-ab015a113507","createTime":"2025-01-05T19:00:12.572896Z","updateTime":"2025-01-05T19:00:12.572896Z","locationId":"asia-northeast1","type":"FIRESTORE_NATIVE","concurrencyMode":"PESSIMISTIC","versionRetentionPeriod":"3600s","earliestVersionTime":"2025-02-04T09:57:33.876886Z","appEngineIntegrationMode":"DISABLED","keyPrefix":"b","pointInTimeRecoveryEnablement":"POINT_IN_TIME_RECOVERY_DISABLED","deleteProtectionState":"DELETE_PROTECTION_DISABLED","databaseEdition":"STANDARD","etag":"IJmCpoLuqYsDMIXsj+3D4YoD"}
+[debug] [2025-02-04T10:57:31.925Z] database_type: FIRESTORE_NATIVE
+[debug] [2025-02-04T10:57:31.925Z] database_type: FIRESTORE_NATIVE
+[debug] [2025-02-04T10:57:31.926Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-02-04T10:57:31.926Z] > authorizing via signed-in user (nuka2024kit@gmail.com)
+[debug] [2025-02-04T10:57:31.926Z] [iam] checking project kanazawa-nuka2024 for permissions ["firebase.projects.get"]
+[debug] [2025-02-04T10:57:31.927Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:31.927Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:31.927Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/kanazawa-nuka2024:testIamPermissions [none]
+[debug] [2025-02-04T10:57:31.927Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/kanazawa-nuka2024:testIamPermissions x-goog-quota-user=projects/kanazawa-nuka2024
+[debug] [2025-02-04T10:57:31.927Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/kanazawa-nuka2024:testIamPermissions {"permissions":["firebase.projects.get"]}
+[debug] [2025-02-04T10:57:32.836Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/kanazawa-nuka2024:testIamPermissions 200
+[debug] [2025-02-04T10:57:32.836Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/kanazawa-nuka2024:testIamPermissions {"permissions":["firebase.projects.get"]}
+[info] 
+[info] Firestore Security Rules allow you to define how and when to allow
+[info] requests. You can keep these rules in your project directory
+[info] and publish them with firebase deploy.
+[info] 
+[debug] [2025-02-04T10:57:37.149Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:37.149Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:37.150Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/kanazawa-nuka2024/releases pageSize=10&pageToken=
+[debug] [2025-02-04T10:57:38.627Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/kanazawa-nuka2024/releases 200
+[debug] [2025-02-04T10:57:38.627Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/kanazawa-nuka2024/releases {"releases":[{"name":"projects/kanazawa-nuka2024/releases/cloud.firestore","rulesetName":"projects/kanazawa-nuka2024/rulesets/2841f22d-6174-4c8d-84b1-16f165040b89","createTime":"2025-01-05T19:00:21.218600Z","updateTime":"2025-01-05T19:00:21.218600Z"},{"name":"projects/kanazawa-nuka2024/releases/firebase.storage/kanazawa-nuka2024.firebasestorage.app","rulesetName":"projects/kanazawa-nuka2024/rulesets/50c7e121-e145-402c-8ab5-7f2e8a19aa15","createTime":"2025-01-19T17:00:29.427076Z","updateTime":"2025-01-19T19:17:31.865245Z"}]}
+[debug] [2025-02-04T10:57:38.634Z] Found ruleset: projects/kanazawa-nuka2024/rulesets/2841f22d-6174-4c8d-84b1-16f165040b89
+[debug] [2025-02-04T10:57:38.634Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:38.635Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:38.635Z] >>> [apiv2][query] GET https://firebaserules.googleapis.com/v1/projects/kanazawa-nuka2024/rulesets/2841f22d-6174-4c8d-84b1-16f165040b89 [none]
+[debug] [2025-02-04T10:57:39.113Z] <<< [apiv2][status] GET https://firebaserules.googleapis.com/v1/projects/kanazawa-nuka2024/rulesets/2841f22d-6174-4c8d-84b1-16f165040b89 200
+[debug] [2025-02-04T10:57:39.114Z] <<< [apiv2][body] GET https://firebaserules.googleapis.com/v1/projects/kanazawa-nuka2024/rulesets/2841f22d-6174-4c8d-84b1-16f165040b89 [omitted]
+[info] 
+[info] Firestore indexes allow you to perform complex queries while
+[info] maintaining performance that scales with the size of the result
+[info] set. You can keep index definitions in your project directory
+[info] and publish them with firebase deploy.
+[info] 
+[debug] [2025-02-04T10:57:40.402Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:40.402Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:40.403Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:40.403Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:40.403Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/kanazawa-nuka2024/databases/(default)/collectionGroups/-/indexes [none]
+[debug] [2025-02-04T10:57:40.405Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/kanazawa-nuka2024/databases/(default)/collectionGroups/-/fields?filter=indexConfig.usesAncestorConfig=false OR ttlConfig:* [none]
+[debug] [2025-02-04T10:57:40.859Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/kanazawa-nuka2024/databases/(default)/collectionGroups/-/fields?filter=indexConfig.usesAncestorConfig=false OR ttlConfig:* 200
+[debug] [2025-02-04T10:57:40.860Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/kanazawa-nuka2024/databases/(default)/collectionGroups/-/fields?filter=indexConfig.usesAncestorConfig=false OR ttlConfig:* {"fields":[{"name":"projects/kanazawa-nuka2024/databases/(default)/collectionGroups/__default__/fields/*","indexConfig":{"indexes":[{"queryScope":"COLLECTION","fields":[{"fieldPath":"*","order":"ASCENDING"}],"state":"READY"},{"queryScope":"COLLECTION","fields":[{"fieldPath":"*","order":"DESCENDING"}],"state":"READY"},{"queryScope":"COLLECTION","fields":[{"fieldPath":"*","arrayConfig":"CONTAINS"}],"state":"READY"}]}}]}
+[debug] [2025-02-04T10:57:40.884Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/kanazawa-nuka2024/databases/(default)/collectionGroups/-/indexes 200
+[debug] [2025-02-04T10:57:40.884Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/kanazawa-nuka2024/databases/(default)/collectionGroups/-/indexes {}
+[info] 
+=== Hosting Setup
+[debug] [2025-02-04T10:57:40.887Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:40.887Z] Checked if tokens are valid: true, expires at: 1738670228843
+[debug] [2025-02-04T10:57:40.887Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/kanazawa-nuka2024 [none]
+[debug] [2025-02-04T10:57:41.623Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/kanazawa-nuka2024 200
+[debug] [2025-02-04T10:57:41.623Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/kanazawa-nuka2024 {"projectId":"kanazawa-nuka2024","projectNumber":"729877460278","displayName":"kanazawa-nuka","name":"projects/kanazawa-nuka2024","resources":{"hostingSite":"kanazawa-nuka2024"},"state":"ACTIVE","etag":"1_a1e287a5-626b-4270-a41a-15acc7d25329"}
+[info] 
+[info] Your public directory is the folder (relative to your project directory) that
+[info] will contain Hosting assets to be uploaded with firebase deploy. If you
+[info] have a build process for your assets, use your build's output directory.
+[info] 
+[debug] [2025-02-04T10:59:23.764Z] >>> [apiv2][query] GET https://www.gstatic.com/firebasejs/releases.json [none]
+[debug] [2025-02-04T10:59:24.425Z] <<< [apiv2][status] GET https://www.gstatic.com/firebasejs/releases.json 200
+[debug] [2025-02-04T10:59:24.426Z] <<< [apiv2][body] GET https://www.gstatic.com/firebasejs/releases.json {"current":{"version":"11.2.0","browserURL":"https://www.gstatic.com/firebasejs/11.2.0/firebase.js","packageURL":"https://www.gstatic.com/firebasejs/11.2.0/firebase.tgz"},"live":{"version":"11.2","browserURL":"https://www.gstatic.com/firebasejs/live/11.2/firebase.js","packageURL":"https://www.gstatic.com/firebasejs/live/11.2/firebase.tgz"},"components":{"analytics":"https://www.gstatic.com/firebasejs/11.2.0/firebase-analytics.js","app":"https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js","app-check":"https://www.gstatic.com/firebasejs/11.2.0/firebase-app-check.js","auth":"https://www.gstatic.com/firebasejs/11.2.0/firebase-auth.js","auth/cordova":"https://www.gstatic.com/firebasejs/11.2.0/firebase-auth/cordova.js","auth/web-extension":"https://www.gstatic.com/firebasejs/11.2.0/firebase-auth/web-extension.js","functions":"https://www.gstatic.com/firebasejs/11.2.0/firebase-functions.js","firestore":"https://www.gstatic.com/firebasejs/11.2.0/firebase-firestore.js","firestore/lite":"https://www.gstatic.com/firebasejs/11.2.0/firebase-firestore/lite.js","installations":"https://www.gstatic.com/firebasejs/11.2.0/firebase-installations.js","storage":"https://www.gstatic.com/firebasejs/11.2.0/firebase-storage.js","performance":"https://www.gstatic.com/firebasejs/11.2.0/firebase-performance.js","remote-config":"https://www.gstatic.com/firebasejs/11.2.0/firebase-remote-config.js","messaging":"https://www.gstatic.com/firebasejs/11.2.0/firebase-messaging.js","messaging/sw":"https://www.gstatic.com/firebasejs/11.2.0/firebase-messaging/sw.js","database":"https://www.gstatic.com/firebasejs/11.2.0/firebase-database.js","vertexai":"https://www.gstatic.com/firebasejs/11.2.0/firebase-vertexai.js","data-connect":"https://www.gstatic.com/firebasejs/11.2.0/firebase-data-connect.js","firestore.memory":"https://www.gstatic.com/firebasejs/11.2.0/firebase-firestore.memory.js"}}
+[info] i  Skipping write of public/index.html 
+[info] 
+[info] i  Detected a .git folder at /home/takum1/nuka2024/stamp_web_auth 
+[info] i  Authorizing with GitHub to upload your service account to a GitHub repository's secrets store. 
+[info] 
+[info] Visit this URL on this device to log in:
+[info] https://github.com/login/oauth/authorize?client_id=89cf50f02ac6aaed3484&state=137432793&redirect_uri=http%3A%2F%2Flocalhost%3A9005&scope=read%3Auser%20repo%20public_repo
+[info] 
+[info] Waiting for authentication...
+[debug] [2025-02-04T11:00:03.540Z] >>> [apiv2][query] POST https://github.com/login/oauth/access_token [none]
+[debug] [2025-02-04T11:00:03.541Z] >>> [apiv2][body] POST https://github.com/login/oauth/access_token [stream]
+[debug] [2025-02-04T11:00:04.316Z] <<< [apiv2][status] POST https://github.com/login/oauth/access_token 200
+[debug] [2025-02-04T11:00:04.316Z] <<< [apiv2][body] POST https://github.com/login/oauth/access_token {"access_token":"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","token_type":"bearer","scope":"read:user,repo"}
+[debug] [2025-02-04T11:00:04.323Z] >>> [apiv2][query] GET https://api.github.com/user [none]
+[debug] [2025-02-04T11:00:04.929Z] <<< [apiv2][status] GET https://api.github.com/user 200
+[debug] [2025-02-04T11:00:04.930Z] <<< [apiv2][body] GET https://api.github.com/user {"login":"s-taku0502","id":169459708,"node_id":"U_kgDOChm__A","avatar_url":"https://avatars.githubusercontent.com/u/169459708?v=4","gravatar_id":"","url":"https://api.github.com/users/s-taku0502","html_url":"https://github.com/s-taku0502","followers_url":"https://api.github.com/users/s-taku0502/followers","following_url":"https://api.github.com/users/s-taku0502/following{/other_user}","gists_url":"https://api.github.com/users/s-taku0502/gists{/gist_id}","starred_url":"https://api.github.com/users/s-taku0502/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/s-taku0502/subscriptions","organizations_url":"https://api.github.com/users/s-taku0502/orgs","repos_url":"https://api.github.com/users/s-taku0502/repos","events_url":"https://api.github.com/users/s-taku0502/events{/privacy}","received_events_url":"https://api.github.com/users/s-taku0502/received_events","type":"User","user_view_type":"private","site_admin":false,"name":"Sudo","company":null,"blog":"","location":"japan","email":null,"hireable":null,"bio":"製作協力いただいてる方 : \r\n@nyagasan \r\n@hamanakayuya ","twitter_username":"ocean_t_umi","notification_email":null,"public_repos":6,"public_gists":0,"followers":8,"following":9,"created_at":"2024-05-10T12:40:39Z","updated_at":"2025-01-27T08:07:20Z","private_gists":0,"total_private_repos":9,"owned_private_repos":9,"disk_usage":19067,"collaborators":0,"two_factor_authentication":true,"plan":{"name":"pro","space":976562499,"collaborators":0,"private_repos":9999}}
+[info] 
+[info] ✔  Success! Logged into GitHub as s-taku0502 
+[info] 

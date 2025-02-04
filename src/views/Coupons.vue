@@ -40,8 +40,8 @@ export default {
   data() {
     return {
       coupon: {
-        store_name: 'やきとり 膳', // 固定
-        product_name: 'やきとり', // 固定
+        store_name: '', // 固定
+        product_name: '', // 固定
         discount: '',
         expiry: '',
         conditions: '',

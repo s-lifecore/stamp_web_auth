@@ -3,11 +3,10 @@ import Home from '@/views/Home.vue';
 import Coupons from '@/views/Coupons.vue';
 import Stores from '../views/Stores.vue';
 import Contacts from '../views/Contacts.vue';
-
 import NotFound from '@/views/NotFound.vue';
-
 import Login from '@/views/Login.vue';
 import Register from '@/views/Register.vue';
+import { getAuth } from "firebase/auth";
 
 const routes = [
   // メイン画面
@@ -35,7 +34,6 @@ const routes = [
     component: Contacts,
     meta: { requiresAuth: true }
   },
-
   {
     path: '/login',
     name: 'Login',
@@ -46,7 +44,6 @@ const routes = [
     name: 'Register',
     component: Register
   },
-
   {
     path: '/',
     name: 'Not Found',
@@ -65,8 +62,10 @@ const router = createRouter({
 
 // 未ログイン時はログイン画面にリダイレクト
 router.beforeEach((to, from, next) => {
-  const isAuthenticated = false; // ここで認証状態をチェックするロジックを追加
-  if (to.matched.some(record => record.meta.requiresAuth) &&isAuthenticated) {
+  const auth = getAuth();
+  const isAuthenticated = auth.currentUser !== null;
+
+  if (to.matched.some(record => record.meta.requiresAuth) && !isAuthenticated) {
     next({ name: 'Login' });
   } else {
     next();

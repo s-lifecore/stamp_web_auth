@@ -19,7 +19,7 @@
         </form>
     </div>
     <div>
-        <router-link to="/signup">アカウントをお持ちでない方はこちらより登録してください。</router-link>
+        <router-link to="/signin">アカウントをお持ちでない方はこちらより登録してください。</router-link>
     </div>
 </template>
   

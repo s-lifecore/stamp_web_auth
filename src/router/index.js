@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import Home from '@/views/Home.vue';
 import Coupons from '@/views/Coupons.vue';
 import Stores from '../views/Stores.vue';
+import Contacts from '../views/Contacts.vue';
 
 import NotFound from '@/views/NotFound.vue';
 
@@ -26,6 +27,12 @@ const routes = [
     path: '/admin-stores',
     name: 'Stores',
     component: Stores,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/admin-contacts',
+    name: 'Contacts',
+    component: Contacts,
     meta: { requiresAuth: true }
   },
 
@@ -59,7 +66,7 @@ const router = createRouter({
 // 未ログイン時はログイン画面にリダイレクト
 router.beforeEach((to, from, next) => {
   const isAuthenticated = false; // ここで認証状態をチェックするロジックを追加
-  if (to.matched.some(record => record.meta.requiresAuth) && !isAuthenticated) {
+  if (to.matched.some(record => record.meta.requiresAuth) &&isAuthenticated) {
     next({ name: 'Login' });
   } else {
     next();

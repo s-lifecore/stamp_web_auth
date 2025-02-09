@@ -1,50 +1,59 @@
-<!-- filepath: src/components/Login.vue -->
 <template>
     <div id="container">
         <form @submit.prevent="login">
-        <h1>ログイン画面</h1>
-        <div>
-            <label for="email">メールアドレス</label>
-        </div>
-        <div>
-            <input type="email" v-model="email" id="email" required>
-        </div>
-        <div>
-            <label for="password">パスワード</label>
-        </div>
-        <div>
-            <input type="password" v-model="password" id="password" required>
-        </div>
-        <button type="submit">ログイン</button>
+            <h1>ログイン画面</h1>
+            <div>
+                <label for="email">メールアドレス</label>
+            </div>
+            <div>
+                <input type="email" v-model="email" id="email" required />
+            </div>
+            <div>
+                <label for="password">パスワード</label>
+            </div>
+            <div>
+                <input type="password" v-model="password" id="password" required />
+            </div>
+            <button type="submit">ログイン</button>
         </form>
-    </div>
-    <div>
-        <router-link to="/register">アカウントをお持ちでない方はこちらより登録してください。</router-link>
+        <router-link to="/register" class="register-link">アカウントをお持ちでない方はこちらより登録してください。</router-link>
     </div>
 </template>
-  
+
 <script>
-export default {
-name: 'LoginView',
-data() {
-    return {
-    email: '',
-    password: ''
+    import { signInWithEmailAndPassword } from "firebase/auth";
+    import { doc, getDoc } from "firebase/firestore";
+    import { auth, db } from "@/firebase";
+
+    export default {
+    name: "LoginView",
+    data() {
+        return {
+        email: "",
+        password: "",
+        };
+    },
+    methods: {
+        async login() {
+        try {
+            // Firebaseでログイン
+            const userCredential = await signInWithEmailAndPassword(auth, this.email, this.password);
+            const user = userCredential.user;
+
+            // Firestoreで管理者確認
+            const userDoc = await getDoc(doc(db, "organizations/app_creator/members", user.uid));
+            
+            if (userDoc.exists() && userDoc.data().role === ("admin" || "creator" )) {
+            this.$router.push({ name: "AdminDashboard" });
+            } else {
+            this.$router.push({ name: "Home" });
+            }
+        } catch (error) {
+            alert("ログインに失敗しました: " + error.message);
+        }
+        },
+    },
     };
-},
-// ログインボタンがクリックされたときの処理
-methods: {
-    login() {
-    // ここで認証ロジックを追加
-    const isAuthenticated = true; // 認証成功と仮定
-    if (isAuthenticated) {
-        this.$router.push({ name: 'Home' });
-    } else {
-        alert('ログインに失敗しました');
-    }
-    }
-}
-};
 </script>
 
 <style scoped>
@@ -59,6 +68,7 @@ methods: {
 #container {
     margin: 10px auto;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
@@ -71,6 +81,13 @@ form {
     padding: 20px;
     background-color: white;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin: 10px;
     /* border-radius: 8px; */
+}
+
+.register-link {
+    margin-top: 10px;
+    color: blue;
+    text-decoration: underline;
 }
 </style>

@@ -15,7 +15,7 @@
           <li><router-link to="/admin-dashboard">ホーム</router-link></li>
           <li><router-link to="/admin-coupons">クーポン</router-link></li>
           <li><router-link to="/admin-stores">店舗情報</router-link></li>
-          <li><router-link to="/admin-contact">お問い合わせ</router-link></li>
+          <li><router-link to="/admin-contacts">お問い合わせ</router-link></li>
         </ul>
       </nav>
     </header>

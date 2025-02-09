@@ -1,16 +1,15 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Home from '@/views/Home.vue';
-import Login from '@/views/Login.vue';
-import Register from '@/views/Register.vue';
 import Coupons from '@/views/Coupons.vue';
+import Stores from '../views/Stores.vue';
+
 import NotFound from '@/views/NotFound.vue';
 
+import Login from '@/views/Login.vue';
+import Register from '@/views/Register.vue';
+
 const routes = [
-  {
-    path: '/',
-    name: 'Not Found',
-    component: NotFound
-  },
+  // メイン画面
   {
     path: '/admin-dashboard',
     name: 'Home',
@@ -24,9 +23,12 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
-    path: '/:pathMatch(.*)*',
-    redirect: { name: 'Not Found' }
+    path: '/admin-stores',
+    name: 'Stores',
+    component: Stores,
+    meta: { requiresAuth: true }
   },
+
   {
     path: '/login',
     name: 'Login',
@@ -36,7 +38,17 @@ const routes = [
     path: '/register',
     name: 'Register',
     component: Register
-  }
+  },
+
+  {
+    path: '/',
+    name: 'Not Found',
+    component: NotFound
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: { name: 'Not Found' }
+  },
 ];
 
 const router = createRouter({

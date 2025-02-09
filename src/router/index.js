@@ -14,20 +14,26 @@ const routes = [
   {
     path: '/admin-dashboard',
     name: 'Home',
-    component: Home
+    component: Home,
+    meta: { requiresAuth: true }
   },
   {
     path: '/admin-coupons',
     name: 'Coupons',
-    component: Coupons
+    component: Coupons,
+    meta: { requiresAuth: true }
   },
   {
-    path: '/admin-login',
+    path: '/:pathMatch(.*)*',
+    redirect: { name: 'Not Found' }
+  },
+  {
+    path: '/login',
     name: 'Login',
     component: Login
   },
   {
-    path: '/admin-signin',
+    path: '/signin',
     name: 'Signin',
     component: Signin
   }
